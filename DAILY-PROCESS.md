@@ -15,21 +15,19 @@ Ideas come from one of:
 
 Default source is IdeaBrowser unless PB provides an alternative.
 
-## Quality Rule: Ralph Loop (2x) — Targeted
+## Quality Rule: Ralph Loop (3x) — Targeted
 
-**2 passes on HIGH-JUDGMENT steps only:**
+**3 passes on HIGH-JUDGMENT steps only:**
 1. **Pass 1:** Do the work, produce the output
 2. **Pass 2:** Challenge it — what's missing, wrong, or lazy? Fix it.
+3. **Pass 3:** Final review — would you bet the whole night on this being right?
 
-**Apply 2x Ralph Loop to:**
+**Apply 3x Ralph Loop to:**
 - 🔴 **Step 2: CEO Review** — bad call here wastes the whole night or skips a winner
 - 🔴 **Step 4: User Journey** — wrong product definition = building the wrong thing
 - 🔴 **Step 7: Eng Review** — architecture mistakes compound into the build
-- 🔴 **Step 9: Code Review** — the point is catching what you missed the first time
 
-**All other steps:** do it well once, move on. They're execution, not judgment.
-
-**Future optimization (after pipeline is stable):** Use a different model (Codex/Gemini) for Step 8 Code Review — independent eyes catch what the same model misses twice.
+**All other steps:** do it well once, move on. They're execution, not judgment. Code Review (Step 9) and QA (Step 10) have their own fix-and-retry loops (up to 3×) which serve the same quality purpose.
 
 ---
 

@@ -144,8 +144,13 @@ step2_ceo_review() {
   log "🎯 Step 2: CEO REVIEW..."
   check_file "${PROJECT_DIR}/docs/01_idea-data.md" "2 (gate)"
 
-  openclaw agent --agent vishwakarma --timeout 300 --message "
-STEP 2 ONLY — CEO REVIEW
+  openclaw agent --agent vishwakarma --timeout 600 --message "
+STEP 2 ONLY — CEO REVIEW (3x Ralph Loop — do 3 passes)
+
+QUALITY: 3x RALPH LOOP (mandatory):
+- Pass 1: Do the full CEO review
+- Pass 2: Challenge your own review — what did you miss? What's the strongest argument against your decision? Fix it.
+- Pass 3: Final review — would you bet the whole night on this being right? Last chance to flip BUILD↔SKIP.
 
 Read these files:
 - skills/gstack/plan-ceo-review/SKILL.md (the framework)
@@ -246,8 +251,13 @@ step4_user_journey() {
   log "🧭 Step 4: USER JOURNEY..."
   check_file "${PROJECT_DIR}/docs/03_analysis.md" "4 (gate)"
 
-  openclaw agent --agent vishwakarma --timeout 300 --message "
-STEP 4 ONLY — USER JOURNEY (PRFAQ + Flows)
+  openclaw agent --agent vishwakarma --timeout 600 --message "
+STEP 4 ONLY — USER JOURNEY (3x Ralph Loop — do 3 passes)
+
+QUALITY: 3x RALPH LOOP (mandatory):
+- Pass 1: Write the full user journey — PRFAQ, personas, flows
+- Pass 2: Walk through each flow as the user. Does every step make sense? Are there gaps where the user would be confused or stuck? Fix it.
+- Pass 3: Final review — could a developer build this from your flows alone with zero ambiguity? If any step is vague, make it concrete.
 
 Read these files:
 - ${PROJECT_DIR}/docs/01_idea-data.md
@@ -355,8 +365,13 @@ step7_eng_review() {
   log "🏗️ Step 7: ENG REVIEW..."
   check_file "${PROJECT_DIR}/docs/07_test-plan.md" "7 (gate)"
 
-  openclaw agent --agent vishwakarma --timeout 300 --message "
-STEP 7 ONLY — ENG REVIEW (Architecture)
+  openclaw agent --agent vishwakarma --timeout 600 --message "
+STEP 7 ONLY — ENG REVIEW (3x Ralph Loop — do 3 passes)
+
+QUALITY: 3x RALPH LOOP (mandatory):
+- Pass 1: Write the full architecture — schema, APIs, data flow, deployment
+- Pass 2: Trace every user flow from 05_user-journey.md through the architecture. Does the data flow work? Are there missing endpoints, tables, or error handlers? Fix it.
+- Pass 3: Final review — could a developer build this in one night from your spec alone? Find the three weakest points and strengthen them.
 
 Read these files:
 - skills/gstack/plan-eng-review/SKILL.md (the framework)
