@@ -2,6 +2,16 @@
 
 All notable changes to the build pipeline framework.
 
+## [2.1.0] — 2026-03-21
+
+### Changed — Fix-and-Retry for Code Review + QA
+- Code Review FAIL and QA FAIL no longer kill the pipeline immediately
+- Both steps now retry up to 3 times: find failures → fix bugs in source → re-run
+- Previous failure details are passed to the retry agent so it knows what to fix
+- Only escalates to human (🆘) after all retries exhausted
+- **Kill gates** (pipeline stops, no retry): CEO SKIP, Analysis NO-GO — these are idea-quality decisions, not fixable bugs
+- **Retry gates** (fix and retry 3×): Code Review FAIL, QA FAIL — these are bugs, fix them
+
 ## [2.0.0] — 2026-03-21
 
 ### Changed — Verdict-Based Gates

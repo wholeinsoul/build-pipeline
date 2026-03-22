@@ -1,10 +1,12 @@
 #!/bin/bash
 # =============================================================================
-# Vishwakarma Daily Build Pipeline — Orchestrator (v2)
+# Vishwakarma Daily Build Pipeline — Orchestrator (v2.1)
 # =============================================================================
 # 13 steps matching DAILY-PROCESS.md exactly.
 # Gates check CONTENT (explicit verdicts), not just file existence.
 # No streak bias. No building for the sake of building.
+# Code Review + QA failures trigger fix-and-retry (up to MAX_RETRIES).
+# Only escalates to human when retries are exhausted.
 # =============================================================================
 
 set -euo pipefail
@@ -16,6 +18,7 @@ TELEGRAM_TARGET="-1003704913169:topic:${TOPIC_ID}"
 
 PROJECT_DIR=""
 SLUG=""
+MAX_RETRIES=3
 
 log() {
   echo "[$(date '+%H:%M:%S')] $1"
@@ -436,18 +439,28 @@ When build is complete and verified working, write 'BUILD COMPLETE' to ${PROJECT
 }
 
 # =============================================================================
-# STEP 9: CODE REVIEW
+# STEP 9: CODE REVIEW (with fix-and-retry)
 # =============================================================================
 step9_code_review() {
-  log "🔍 Step 9: CODE REVIEW..."
+  local attempt=1
 
-  local file_count=$(find "${PROJECT_DIR}/src" -type f -not -path '*/node_modules/*' -not -path '*/.git/*' -not -path '*/.next/*' | wc -l | tr -d ' ')
-  if [ "$file_count" -lt 5 ]; then
-    fail "9 (gate)" "src/ has fewer than 5 files"
-  fi
+  while [ $attempt -le $MAX_RETRIES ]; do
+    log "🔍 Step 9: CODE REVIEW (attempt ${attempt}/${MAX_RETRIES})..."
 
-  openclaw agent --agent vishwakarma --timeout 300 --message "
-STEP 9 ONLY — CODE REVIEW
+    local file_count=$(find "${PROJECT_DIR}/src" -type f -not -path '*/node_modules/*' -not -path '*/.git/*' -not -path '*/.next/*' | wc -l | tr -d ' ')
+    if [ "$file_count" -lt 5 ]; then
+      fail "9 (gate)" "src/ has fewer than 5 files"
+    fi
+
+    local prev_issues=""
+    if [ -f "${PROJECT_DIR}/docs/10_code-review.md" ] && [ $attempt -gt 1 ]; then
+      prev_issues="PREVIOUS REVIEW FOUND UNFIXED CRITICAL ISSUES. Read ${PROJECT_DIR}/docs/10_code-review.md for what failed last time. Fix those issues FIRST, then do a full review."
+    fi
+
+    openclaw agent --agent vishwakarma --timeout 300 --message "
+STEP 9 ONLY — CODE REVIEW (attempt ${attempt}/${MAX_RETRIES})
+
+${prev_issues}
 
 Read skills/gstack/review/SKILL.md for the review framework.
 Review ALL code in ${PROJECT_DIR}/src/ (exclude node_modules, .next, .git).
@@ -473,29 +486,51 @@ Otherwise:
 REVIEW VERDICT: PASS
 " 2>&1 || fail "9" "Code review sub-agent failed"
 
-  check_file "${PROJECT_DIR}/docs/10_code-review.md" "9"
-  check_verdict "${PROJECT_DIR}/docs/10_code-review.md" "REVIEW VERDICT:" "9" "Code review must contain 'REVIEW VERDICT: PASS/FAIL'"
+    check_file "${PROJECT_DIR}/docs/10_code-review.md" "9"
+    check_verdict "${PROJECT_DIR}/docs/10_code-review.md" "REVIEW VERDICT:" "9" "Code review must contain 'REVIEW VERDICT: PASS/FAIL'"
 
-  # Fail gate: if code review says FAIL, stop
-  if grep -qi "REVIEW VERDICT:.*FAIL" "${PROJECT_DIR}/docs/10_code-review.md"; then
-    fail "9" "Code review FAILED — unfixable critical issues found"
-  fi
+    if grep -qi "REVIEW VERDICT:.*PASS" "${PROJECT_DIR}/docs/10_code-review.md"; then
+      log "✅ Code review PASSED on attempt ${attempt}"
+      return 0
+    fi
+
+    if [ $attempt -eq $MAX_RETRIES ]; then
+      log "🆘 Code review FAILED after ${MAX_RETRIES} attempts — escalating to PB"
+      openclaw system event --text "🆘 Daily build needs help: Code review failed after ${MAX_RETRIES} fix attempts. See docs/10_code-review.md for unfixed issues." --mode now 2>/dev/null || true
+      fail "9" "Code review FAILED after ${MAX_RETRIES} attempts — needs human help"
+    fi
+
+    log "⚠️ Code review FAILED on attempt ${attempt} — fixing and retrying..."
+    attempt=$((attempt + 1))
+  done
 }
 
 # =============================================================================
-# STEP 10: TEST + QA
+# STEP 10: TEST + QA (with fix-and-retry)
 # =============================================================================
 step10_test() {
-  log "🧪 Step 10: TEST + QA..."
-  check_file "${PROJECT_DIR}/docs/10_code-review.md" "10 (gate)"
+  local attempt=1
 
-  openclaw agent --agent vishwakarma --timeout 600 --message "
-STEP 10 ONLY — TEST + QA
+  while [ $attempt -le $MAX_RETRIES ]; do
+    log "🧪 Step 10: TEST + QA (attempt ${attempt}/${MAX_RETRIES})..."
+    check_file "${PROJECT_DIR}/docs/10_code-review.md" "10 (gate)"
+
+    local prev_failures=""
+    if [ -f "${PROJECT_DIR}/docs/11_test-results.md" ] && [ $attempt -gt 1 ]; then
+      prev_failures="PREVIOUS QA RUN FAILED. Read ${PROJECT_DIR}/docs/11_test-results.md for what broke. Fix those bugs in the source code FIRST, then re-run ALL tests."
+    fi
+
+    openclaw agent --agent vishwakarma --timeout 600 --message "
+STEP 10 ONLY — TEST + QA (attempt ${attempt}/${MAX_RETRIES})
+
+${prev_failures}
 
 Read these files:
 - ${PROJECT_DIR}/docs/07_test-plan.md (acceptance criteria — this is your checklist)
 - ${PROJECT_DIR}/docs/05_user-journey.md (user flows to verify)
 - ${PROJECT_DIR}/docs/10_code-review.md (known issues)
+
+${prev_failures:+FIRST: Fix all bugs from the previous test run. Then:}
 
 Execute QA on ${PROJECT_DIR}/src/:
 1. npm install && npm test (if test script exists)
@@ -518,13 +553,23 @@ QA VERDICT: PASS WITH ISSUES — [summary]
 QA VERDICT: FAIL — [summary]
 " 2>&1 || fail "10" "Test sub-agent failed"
 
-  check_file "${PROJECT_DIR}/docs/11_test-results.md" "10"
-  check_verdict "${PROJECT_DIR}/docs/11_test-results.md" "QA VERDICT:" "10" "Test results must contain 'QA VERDICT: PASS/FAIL'"
+    check_file "${PROJECT_DIR}/docs/11_test-results.md" "10"
+    check_verdict "${PROJECT_DIR}/docs/11_test-results.md" "QA VERDICT:" "10" "Test results must contain 'QA VERDICT: PASS/FAIL'"
 
-  # Hard fail if QA says FAIL
-  if grep -qi "QA VERDICT:.*FAIL" "${PROJECT_DIR}/docs/11_test-results.md"; then
-    fail "10" "QA FAILED — see docs/11_test-results.md"
-  fi
+    if grep -qi "QA VERDICT:.*PASS" "${PROJECT_DIR}/docs/11_test-results.md"; then
+      log "✅ QA PASSED on attempt ${attempt}"
+      return 0
+    fi
+
+    if [ $attempt -eq $MAX_RETRIES ]; then
+      log "🆘 QA FAILED after ${MAX_RETRIES} attempts — escalating to PB"
+      openclaw system event --text "🆘 Daily build needs help: QA failed after ${MAX_RETRIES} fix-and-retry attempts. See docs/11_test-results.md for remaining failures." --mode now 2>/dev/null || true
+      fail "10" "QA FAILED after ${MAX_RETRIES} attempts — needs human help"
+    fi
+
+    log "⚠️ QA FAILED on attempt ${attempt} — fixing bugs and retrying..."
+    attempt=$((attempt + 1))
+  done
 }
 
 # =============================================================================

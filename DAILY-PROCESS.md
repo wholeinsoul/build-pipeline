@@ -347,7 +347,7 @@ Write `docs/10_code-review.md` with findings. For each finding:
 **CRITICAL issues must be fixed directly in the code.** Not just noted — actually fixed.
 
 ✅ **Gate:** `docs/10_code-review.md` exists with >100 bytes AND contains `REVIEW VERDICT: PASS` or `REVIEW VERDICT: FAIL`. Must also contain `REVIEW SUMMARY: X critical, Y warnings, Z info`
-🛑 **Kill gate:** `REVIEW VERDICT: FAIL` → pipeline stops (unfixable critical issues)
+🔄 **Retry gate:** `REVIEW VERDICT: FAIL` → fix issues and re-review (up to 3 attempts). Only escalates to human after all retries exhausted.
 
 ---
 
@@ -378,7 +378,7 @@ Write `docs/10_code-review.md` with findings. For each finding:
 **If using gstack /browse:** Launch browser, click through the app, take screenshots, catch breakage. Full QA pass.
 
 ✅ **Gate:** `docs/11_test-results.md` exists with >100 bytes AND contains `QA VERDICT: PASS`, `QA VERDICT: PASS WITH ISSUES`, or `QA VERDICT: FAIL`
-🛑 **Kill gate:** `QA VERDICT: FAIL` → pipeline stops
+🔄 **Retry gate:** `QA VERDICT: FAIL` → fix bugs and retest (up to 3 attempts). Only escalates to human after all retries exhausted.
 
 ---
 
@@ -488,7 +488,8 @@ projects/YYYY-MM-DD-<slug>/
   - Each step = separate `openclaw agent` sub-agent with clean context
   - **Verdict-based gates** between steps (file must exist + >100 bytes + explicit verdict string)
   - Pipeline stops on gate failure OR kill verdict (SKIP, NO-GO, FAIL)
-  - 4 kill gates: CEO SKIP, Analysis NO-GO, Code Review FAIL, QA FAIL
+  - 2 kill gates: CEO SKIP, Analysis NO-GO (idea isn't worth building)
+  - 2 retry gates: Code Review FAIL, QA FAIL (fix and retry up to 3×, then escalate)
 - **Repo:** https://github.com/wholeinsoul/build-pipeline
 
 ## Production Mode (ECC-Enhanced)
