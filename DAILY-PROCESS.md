@@ -47,7 +47,7 @@ A half-assed file that's technically >100 bytes but missing the verdict will NOT
 
 ### Step 1: SCRAPE 📥
 **Priority: URGENT — data expires at midnight UTC (5 PM PDT)**
-**Sub-agent: Scraper**
+**Role: Research Analyst**
 
 - Open IdeaBrowser in vishwakarma browser profile
 - Archive ALL data to `projects/YYYY-MM-DD-<slug>/docs/01_idea-data.md`
@@ -70,10 +70,9 @@ A half-assed file that's technically >100 bytes but missing the verdict will NOT
 ---
 
 ### Step 2: CEO REVIEW 🎯 — WHO has this problem + WHY are we building this?
-**Role: Founder / CEO — Rethink the problem. Find the 10-star product.**
+**Role: CEO / Founder — Rethink the problem. Find the 10-star product.**
 **Framework:** `skills/gstack/plan-ceo-review/SKILL.md`
 **Amazon LP:** Customer Obsession, Are Right A Lot, Ownership
-**Sub-agent: CEO**
 
 - **Step 0: WHO (define first, before anything else)**
   - Who specifically has this problem? Name the persona(s) — age, role, context, constraints.
@@ -107,10 +106,9 @@ A half-assed file that's technically >100 bytes but missing the verdict will NOT
 ---
 
 ### Step 3: ANALYSIS + PITCH 📊 — WORTH building?
-**Role: Business Analyst + Pitch Coach**
+**Role: Chief Strategy Officer — Market sizing, competitive positioning, go/no-go.**
 **Framework:** `skills/business-idea-research/SKILL.md`
 **Amazon LP:** Think Big, Are Right A Lot
-**Sub-agent: Analyst**
 
 **Analysis (`docs/03_analysis.md`):**
 - What works (with evidence from IdeaBrowser data)
@@ -140,9 +138,8 @@ A half-assed file that's technically >100 bytes but missing the verdict will NOT
 ---
 
 ### Step 4: USER JOURNEY 🧭 — WHAT are we building?
-**Role: Product Manager — Define the product from the customer's perspective.**
+**Role: Chief Product Officer — Defines WHAT we build. Highest product authority.**
 **Amazon LP:** Customer Obsession, Working Backwards (PRFAQ), Invent & Simplify
-**Sub-agent: Product Manager**
 
 **PRFAQ (`docs/05_user-journey.md` — first section):**
 ```
@@ -192,9 +189,8 @@ FAQ — Internal/Technical Questions
 ---
 
 ### Step 5: RISKIEST ASSUMPTIONS 🎲 — What must be true for this to work?
-**Role: Skeptic / Risk Analyst — Find what could kill the product before we build it.**
+**Role: Chief Risk Officer — Find what could kill the product before we build it.**
 **Amazon LP:** Are Right A Lot (seek to disconfirm), Dive Deep
-**Sub-agent: Risk Analyst**
 
 For every product, some assumptions are load-bearing — if they're wrong, the product fails regardless of how well it's built. Identify and plan to validate them BEFORE investing in architecture and code.
 
@@ -231,9 +227,8 @@ COST: ~$5 in API calls
 ---
 
 ### Step 6: TEST PLAN ✅ — HOW do we verify we built it right?
-**Role: QA Lead — Define acceptance criteria BEFORE architecture.**
+**Role: Principal QA Architect — Designs the test strategy, defines what 'done' means.**
 **Amazon LP:** Insist on Highest Standards, Dive Deep
-**Sub-agent: QA Lead**
 
 Derived from **user journey** (Step 4) and **riskiest assumptions** (Step 5), NOT architecture. Tests verify user outcomes and validate assumptions.
 
@@ -255,10 +250,9 @@ Derived from **user journey** (Step 4) and **riskiest assumptions** (Step 5), NO
 ---
 
 ### Step 7: ENG REVIEW 🏗️ — HOW are we building it?
-**Role: Engineering Manager / Tech Lead — Architecture only. No UX, no test plan.**
+**Role: Chief Architect — The most consequential technical decision. Architecture only.**
 **Framework:** `skills/gstack/plan-eng-review/SKILL.md`
 **Amazon LP:** Invent & Simplify, Frugality, Think Big
-**Sub-agent: Eng Manager**
 
 **Architecture (`docs/08_eng-review.md`):**
 - Tech stack decision with rationale (why X over Y)
@@ -288,9 +282,8 @@ Derived from **user journey** (Step 4) and **riskiest assumptions** (Step 5), NO
 ---
 
 ### Step 8: BUILD 🔨
-**Role: Full-Stack Developer**
+**Role: Principal Engineer — Most senior IC who still writes code.**
 **Amazon LP:** Bias for Action, Frugality, Dive Deep
-**Sub-agent: Builder (may use Claude Code for implementation)**
 
 - Create working MVP in `projects/YYYY-MM-DD-<slug>/src/`
 - Follow the architecture from `08_eng-review.md` exactly
@@ -314,10 +307,9 @@ Derived from **user journey** (Step 4) and **riskiest assumptions** (Step 5), NO
 ---
 
 ### Step 9: CODE REVIEW 🔍
-**Role: Paranoid Staff Engineer — Find bugs that pass CI but blow up in production.**
+**Role: Distinguished Engineer — The one who catches what everyone else missed.**
 **Framework:** `skills/gstack/review/SKILL.md`
 **Amazon LP:** Full 7-point review checklist from `skills/amazon-lp/SKILL.md`
-**Sub-agent: Reviewer**
 
 Write `docs/10_code-review.md` with findings. For each finding:
 - **Severity:** CRITICAL / WARNING / INFO
@@ -353,8 +345,7 @@ Write `docs/10_code-review.md` with findings. For each finding:
 ---
 
 ### Step 10: TEST + QA 🧪 — Did we build what we intended?
-**Role: QA Engineer — Execute the test plan from Step 6 against the built product.**
-**Sub-agent: Tester**
+**Role: Principal QA Engineer — Hands-on. Runs every test. Breaks the app.**
 
 - Run all tests: `npm test`
 - Run the dev server: `npm run dev`
@@ -384,8 +375,7 @@ Write `docs/10_code-review.md` with findings. For each finding:
 ---
 
 ### Step 11: DEPLOY 🚀
-**Role: Release Engineer**
-**Sub-agent: Deployer**
+**Role: Principal SRE — Owns production reliability.**
 
 - Deploy to Vercel (or equivalent free hosting)
 - Verify the live URL works
@@ -397,7 +387,7 @@ Write `docs/10_code-review.md` with findings. For each finding:
 ---
 
 ### Step 12: PUSH TO GITHUB 📤
-**Role: Release Engineer**
+**Role: Principal SRE**
 **Framework:** `skills/gstack/ship/SKILL.md`
 
 - Repo: `wholeinsoul/vishwakarma-builds`
@@ -410,9 +400,8 @@ Write `docs/10_code-review.md` with findings. For each finding:
 ---
 
 ### Step 13: REPORT 📋
-**Role: Engineering Manager**
+**Role: VP Engineering — Owns the full picture. Reports to the board.**
 **Amazon LP:** Earn Trust, Ownership
-**Sub-agent: Reporter**
 
 **Write `docs/13_report.md`** — full summary covering:
 - Problem discovered
