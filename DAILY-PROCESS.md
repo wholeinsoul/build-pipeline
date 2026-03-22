@@ -8,9 +8,12 @@
 
 ## Source
 
-- **IdeaBrowser** (https://www.ideabrowser.com/idea-of-the-day)
-- Free Idea of the Day — expires midnight UTC (5 PM PDT)
-- Account: ocsarathi@gmail.com (logged in via vishwakarma browser profile)
+Ideas come from one of:
+1. **IdeaBrowser** (https://www.ideabrowser.com/idea-of-the-day) — free Idea of the Day, expires midnight UTC (5 PM PDT)
+2. **PB-provided idea** — a problem description, URL, or brief passed directly
+3. **External link** — any URL pointing to a problem/opportunity worth evaluating
+
+Default source is IdeaBrowser unless PB provides an alternative.
 
 ## Quality Rule: Ralph Loop (2x) — Targeted
 
@@ -562,9 +565,8 @@ Full LP reference: `skills/amazon-lp/SKILL.md`
 
 ## Tools & Accounts
 
-- **IdeaBrowser:** ocsarathi@gmail.com (vishwakarma browser profile)
-- **Supabase:** ocsarathi@gmail.com / Vishwa#Build2026! (Org: Sarathi Ventures)
+- **Credentials:** See `credentials.md` (local only, never committed)
 - **GitHub:** wholeinsoul (gh CLI authenticated)
-- **Repo:** wholeinsoul/vishwakarma-builds
+- **Repos:** `wholeinsoul/vishwakarma-builds` (output), `wholeinsoul/build-pipeline` (framework)
 - **Search priority:** Browser → SearXNG → Brave API (last resort)
 - **Skills:** gstack (plan-ceo-review, plan-eng-review, review, ship, browse, retro), business-idea-research, amazon-lp

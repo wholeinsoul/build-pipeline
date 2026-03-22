@@ -587,7 +587,7 @@ Deploy the MVP from ${PROJECT_DIR}/src/ to Vercel (or equivalent free hosting).
 Steps:
 1. cd ${PROJECT_DIR}/src
 2. Ensure .env.example exists
-3. Set up Supabase if needed (account: ocsarathi@gmail.com)
+3. Set up Supabase if needed (see credentials.md for account details)
 4. Deploy: npx vercel --yes
 5. Verify live URL loads in browser (profile: vishwakarma)
 6. Close browser tabs when done
