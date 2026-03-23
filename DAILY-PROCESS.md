@@ -15,6 +15,21 @@ Ideas come from one of:
 
 Default source is IdeaBrowser unless PB provides an alternative.
 
+## Core Principle: Difficulty = Moat
+
+**Never skip an idea because it's hard to build.** Opportunity identification, business validation, and implementation feasibility are independent evaluations — not one gate.
+
+- Hard to build = hard to copy = competitive moat
+- Some nights produce a shipped MVP → small, fast revenue potential
+- Some nights produce a validated opportunity with a serious build plan → potentially much larger business
+- **Both are valuable outputs of this process**
+
+The nightly cycle is a **research and validation engine**, not just a shipping pipeline. A validated opportunity with a phased build plan is a legitimate, high-value output — not a failure.
+
+**NEVER use build complexity as a reason to SKIP during CEO Review.** Complexity belongs in Eng Review (Step 7), where it informs the plan, not the go/no-go decision.
+
+---
+
 ## Quality Rule: Ralph Loop (3x) — Targeted
 
 **3 passes on HIGH-JUDGMENT steps only:**
